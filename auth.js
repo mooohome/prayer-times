@@ -1,14 +1,17 @@
 import {mount} from './widget.js';
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app-check.js';
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
-const auth=getAuth(initializeApp({
-  apiKey: "AIzaSyDEe2C2kGwBuvDYF4wuU9YVTRcIrz_Mu0I",
-  authDomain: "doha-anesthesiology.firebaseapp.com",
-  projectId: "doha-anesthesiology",
-  storageBucket: "doha-anesthesiology.firebasestorage.app",
-  messagingSenderId: "1076484208899",
-  appId: "1:1076484208899:web:2b3e9d152197ae590c1136"
-},'isgvf-iqamah'));
+const app=initializeApp({
+  apiKey: "AIzaSyAz_nKQyKlaaTkMefIFVPMvadkeeTHUPws",
+  authDomain: "doha-private-apps.firebaseapp.com",
+  projectId: "doha-private-apps",
+  storageBucket: "doha-private-apps.firebasestorage.app",
+  messagingSenderId: "827939085141",
+  appId: "1:827939085141:web:14aa2b6f6f2d27d4abeddc"
+},'isgvf-iqamah');
+try{initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6Lf5FVEuAAAAABchOO3YOtlknrB-GJ7luZVpdyao'),isTokenAutoRefreshEnabled:true});}catch{console.warn('App Check could not initialize.');}
+const auth=getAuth(app);
 const owner='r2a6UAgZWhgIAfMVHbhaUHpFvwJ2';
 const $=id=>document.getElementById(id);
 let stop=null,version=0;
